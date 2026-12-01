@@ -1,0 +1,326 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile, verified mobile number, and saved Bangladeshi delivery address.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Customer full name"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Bangladeshi mobile number (e.g. 017XXXXXXXX)"
+        },
+        "phoneVerified": {
+          "type": "boolean",
+          "description": "Whether mobile OTP verification succeeded"
+        },
+        "district": {
+          "type": "string",
+          "description": "Delivery district (জেলা)"
+        },
+        "upazila": {
+          "type": "string",
+          "description": "Delivery upazila/thana (উপজেলা)"
+        },
+        "area": {
+          "type": "string",
+          "description": "Delivery area/neighborhood (এলাকা)"
+        },
+        "addressDetails": {
+          "type": "string",
+          "description": "House, road, and landmark details"
+        },
+        "email": {
+          "type": "string",
+          "description": "Google account email"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "phoneNumber",
+        "phoneVerified",
+        "district",
+        "upazila",
+        "area",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted restaurant owner admin marker document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Owner email"
+        },
+        "virtualPhone": {
+          "type": "string",
+          "description": "Virtual Bangladeshi merchant number"
+        }
+      },
+      "required": ["email"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Dish or tea item offered at বাঁশের বাড়ি.",
+      "type": "object",
+      "properties": {
+        "nameBn": {
+          "type": "string",
+          "description": "Bengali item name"
+        },
+        "nameEn": {
+          "type": "string",
+          "description": "English item name"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["CHA", "NASTA", "SPECIAL"],
+          "description": "Menu category"
+        },
+        "description": {
+          "type": "string",
+          "description": "Short item description"
+        },
+        "priceBdt": {
+          "type": "integer",
+          "description": "Price in Bangladeshi Taka (BDT)"
+        },
+        "imageKey": {
+          "type": "string",
+          "description": "Bundled drawable key for dish photo"
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Availability flag"
+        },
+        "popular": {
+          "type": "boolean",
+          "description": "Popular signature highlight flag"
+        },
+        "prepMinutes": {
+          "type": "integer",
+          "description": "Estimated preparation time in minutes"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin UID who updated the item"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "nameBn",
+        "nameEn",
+        "category",
+        "description",
+        "priceBdt",
+        "imageKey",
+        "available",
+        "popular",
+        "prepMinutes",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer food order with real-time delivery status, payment, and re-order history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Customer Firebase UID"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Recipient name"
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Recipient mobile number"
+        },
+        "district": {
+          "type": "string",
+          "description": "Delivery district"
+        },
+        "upazila": {
+          "type": "string",
+          "description": "Delivery upazila"
+        },
+        "area": {
+          "type": "string",
+          "description": "Delivery area"
+        },
+        "addressDetails": {
+          "type": "string",
+          "description": "Detailed street/house address"
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered line items"
+        },
+        "subtotalBdt": {
+          "type": "integer",
+          "description": "Subtotal in BDT"
+        },
+        "deliveryFeeBdt": {
+          "type": "integer",
+          "description": "Delivery fee in BDT"
+        },
+        "totalBdt": {
+          "type": "integer",
+          "description": "Total payable amount in BDT"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD", "BKASH", "NAGAD", "ROCKET", "CARD"],
+          "description": "Selected payment method"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["PENDING", "PAID"],
+          "description": "Payment settlement status"
+        },
+        "paymentTxnId": {
+          "type": "string",
+          "description": "Online payment gateway transaction ID or COD reference"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PLACED", "PREPARING", "ON_THE_WAY", "DELIVERED", "CANCELLED"],
+          "description": "Live order fulfillment status"
+        },
+        "orderNote": {
+          "type": "string",
+          "description": "Optional special kitchen or rider note"
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Estimated delivery minutes"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "customerPhone",
+        "district",
+        "upazila",
+        "area",
+        "items",
+        "subtotalBdt",
+        "deliveryFeeBdt",
+        "totalBdt",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentTxnId",
+        "status",
+        "estimatedMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Mutable restaurant owner admin mobile number and hashed password configuration.",
+      "type": "object",
+      "properties": {
+        "adminPhone": {
+          "type": "string",
+          "description": "Bangladeshi admin mobile number (default 01726054249)"
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "64-character SHA-256 hex digest of admin password"
+        },
+        "customPasswordSet": {
+          "type": "boolean",
+          "description": "Whether owner has changed from initial default password"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin UID who updated settings"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update"
+        }
+      },
+      "required": [
+        "adminPhone",
+        "passwordHash",
+        "customPasswordSet",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user private customer profile, verified phone, and delivery address"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only admin registry documents"
+    },
+    "/admin_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdminSettings" },
+      "description": "Admin virtual mobile number and password hash settings"
+    },
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Restaurant menu catalog managed by restaurant admin"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders for real-time tracking and order history re-order"
+    }
+  }
+}

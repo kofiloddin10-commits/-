@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">বাঁশের বাড়ি</string>
+    <string name="app_tagline">খাঁটি মালাই চা, দুধ চা ও মালাই রুটির ঐতিহ্যবাহী ঠিকানা</string>
+    <string name="sign_in_with_google">Google দিয়ে সাইন-ইন করুন</string>
+    <string name="nav_menu">মেনু</string>
+    <string name="nav_cart">কার্ট</string>
+    <string name="nav_orders">অর্ডার হিস্ট্রি</string>
+    <string name="nav_profile">প্রোফাইল</string>
+    <string name="reorder_button">রি-অর্ডার</string>
+</resources>

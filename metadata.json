@@ -1,0 +1,8 @@
+{
+  "name": "Remix Basher Bari",
+  "description": "Order delicious tea and snacks online with real-time tracking, secure payments, and fast home delivery services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
